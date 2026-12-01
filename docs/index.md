@@ -18,13 +18,13 @@
 | 多 Agent 协作到底解决什么问题？ | [论文库 · 多智能体](papers.md) |
 | 如何区分授权、攻击和普通执行故障？ | [阅读路线 · 信息不足、攻击与执行错误](reading-path.md#信息不足攻击和执行错误怎样区分) |
 
-本周补意图与授权、提示更新的接受门、记忆写入验证，并修订 H2E 的恢复实验范围；见[11 月 23 日周报](../data/weekly-reviews/2026-11-23.md)。
+本周从写入回读走到产物约束，从留出评分走到跨阶段继承。详见[11 月 30 日周报](../data/weekly-reviews/2026-11-30.md)。
 
 ## 专题与精选
 
-- [完整论文库（96 篇）](papers.md) · [原始 CSV](../data/papers.csv)
-- [最近一期月度精选](monthly-picks.md) · [历史月度存档](archive/monthly-picks-2026-09.md)
-- [每周研究审查记录](../data/weekly-reviews/2026-11-23.md) · [收录标准与更新 SOP](update-sop.md)
+- [完整论文库（100 篇）](papers.md) · [原始 CSV](../data/papers.csv)
+- [十一月精选](monthly-picks.md) · [十月存档](archive/monthly-picks-2026-10.md) · [九月存档](archive/monthly-picks-2026-09.md)
+- [每周研究审查记录](../data/weekly-reviews/2026-11-30.md) · [收录标准与更新 SOP](update-sop.md)
 
 ## 保留的完整指南
 

@@ -17,13 +17,13 @@ Welcome to **AI-Agent-Guide**. This repository provides a structured, clear, and
 > **GitHub for the research map → Website for structured courses & labs:**
 > Visit **[AI Notes (ai-notes)](https://ai-notes-red-two.vercel.app/)** for interactive learning paths across **AI Agents, RL & Post-Training, AI Infra Source Reading, and Engineering Interviews** (70 lessons + runnable code labs, currently in Chinese).
 
-Quick links (Chinese docs): [Reading path](docs/reading-path.md) · [96-Paper catalog](docs/papers.md) · [Monthly picks](docs/monthly-picks.md) · [Harness & coding agents](docs/harness.md) · [RSI & self-improvement](docs/rsi.md) · [CSV data](data/papers.csv).
+Quick links (Chinese docs): [Reading path](docs/reading-path.md) · [100-Paper catalog](docs/papers.md) · [Monthly picks](docs/monthly-picks.md) · [Harness & coding agents](docs/harness.md) · [RSI & self-improvement](docs/rsi.md) · [CSV data](data/papers.csv).
 
-> Weekly review · 2026-11-23: added [intent contracts](docs/papers.md#paper-2611.24025), [prompt-update acceptance](docs/papers.md#paper-2611.23651), [memory deployment lessons](docs/papers.md#paper-2611.26361), and the older [Agent Meltdowns](docs/papers.md#paper-2605.19149), revised this week. H2E now follows v3. See the [review and evidence limits](data/weekly-reviews/2026-11-23.md).
+> Weekly review · 2026-11-30: four additions on diagnosing memory, evaluating its use, optimizing agents, and carrying optimization history forward. The H2E and Safe Personal RSI entries follow their revised versions. See the [weekly review](data/weekly-reviews/2026-11-30.md) and [November reading picks](docs/monthly-picks.md).
 
 ## How to use this guide
 
-Follow the Table of Contents below to build a conceptual foundation from scratch, or jump directly to active research questions in the table below (full 96-paper table and experiment metadata are in the [paper catalog](docs/papers.md)):
+Follow the Table of Contents below to build a conceptual foundation from scratch, or jump directly to active research questions in the table below (full 100-paper table and experiment metadata are in the [paper catalog](docs/papers.md)):
 
 | Research Question | Start With | Where It Fits |
 | --- | --- | --- |
@@ -250,7 +250,7 @@ Despite significant advances, several challenges remain in agent perception:
 **Post-action verification and executor distillation:**
 In real GUI workflows, locating a button does not prove the task succeeded—the full pipeline is **element grounding → action execution → persisted state change → goal satisfaction**. [VeriCUA](https://arxiv.org/abs/2610.40578) inspects screenshots, action history, and underlying files/databases after execution to catch false-positive UI completions (see our [Harness guide](docs/harness.md#界面结果取证与模型接管)). For embodied navigation, [H2E](https://arxiv.org/abs/2611.16246) relabels LLM planner tool calls and VLA motions into unified task actions, trains a lightweight VLA executor, and removes the heavy planner at deployment.
 
-H2E’s November 16–17 revisions add NavRAG-CE and a second training round using teacher recovery sessions from failed rollouts. The earlier v1-only scope should therefore be updated: recovery is measured, with a specific off-track definition, rather than universally solved. The 100-episode teacher comparison uses a different distillation recipe from the main benchmarks; these simulated navigation results are separate from GUI evidence. [Catalog details](docs/papers.md#paper-2611.16246).
+H2E’s November 16–17 revisions add NavRAG-CE and a second training round using teacher recovery sessions from failed rollouts. The earlier v1-only scope should therefore be updated: recovery is measured, with a specific off-track definition, rather than universally solved. The 100-episode teacher comparison uses a different distillation recipe from the main benchmarks; these simulated navigation results are separate from GUI evidence. [Catalog details](docs/papers.md#paper-2611.16246). The November 22 v4 appendix adds a discrete-action VLA on REVERIE-CE, with pose trajectories converted to executable actions and observations rendered at the reached poses.
 
 ---
 
@@ -351,6 +351,8 @@ Memory allows an agent to leverage past interactions and accumulated experience 
   [arXiv: 2501.09136](https://arxiv.org/abs/2501.09136)
 
 - **Vector Databases**: [Weaviate](https://weaviate.io/) · [Chroma](https://www.trychroma.com/) · [Qdrant](https://qdrant.tech/) · [Pinecone](https://www.pinecone.io/)
+
+Separate whether evidence was written, retrieved, and used correctly in the deliverable. HoMe traces the first two through session versions, while RAG in a Trenchcoat tests how presentation changes application of the same evidence. Their QA tasks and synthetic probes leave tool side effects to a separate evaluation. [Reading comparison](docs/reading-path.md#保存共享和学习分别改变了什么).
 
 ### From storing memory to influencing outcomes
 
@@ -570,6 +572,8 @@ This project uses a **skill-based architecture**, encapsulating high-level acade
 ## Self-Evolving Agents: Self-Improvement and Adaptation Mechanisms
 
 "Self-evolving agents" span a spectrum from accumulating experience to rewriting their own source code. It helps to classify them along three axes: **what changes, where feedback comes from, and whether improvements persist across runs**.
+
+When optimization resumes on a new task distribution, compare inheriting the harness alone with also inheriting rationales, failures, and evaluation context. Self-Improvement Memory uses a matched starting harness and keeps the optimizer procedure fixed. [RSI continuation comparison](docs/rsi.md#换任务时继承-harness-和改动历史).
 
 ### Adaptation mechanisms and the RSI boundary
 

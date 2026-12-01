@@ -15,13 +15,13 @@
 >
 > <a href="https://ai-notes-red-two.vercel.app/"><img src="assets/open-guide-zh.svg" alt="打开网站 · 开始学习" width="150" height="46"></a>
 
-**快速导航：** [新手 10 步阅读路线](docs/reading-path.md) · [96 篇精选论文总表](docs/papers.md) · [月度精选](docs/monthly-picks.md) · [Coding Agent 与 Harness 专题](docs/harness.md) · [自我改进（RSI）专题](docs/rsi.md) · [原始数据 CSV](data/papers.csv)
+**快速导航：** [新手 10 步阅读路线](docs/reading-path.md) · [100 篇精选论文总表](docs/papers.md) · [月度精选](docs/monthly-picks.md) · [Coding Agent 与 Harness 专题](docs/harness.md) · [自我改进（RSI）专题](docs/rsi.md) · [原始数据 CSV](data/papers.csv)
 
-> 本周审查 · 2026-11-23：增补[意图契约](docs/papers.md#paper-2611.24025)、[提示更新接受门](docs/papers.md#paper-2611.23651)、[记忆部署经验](docs/papers.md#paper-2611.26361)，以及本周修订的早期工作 [Agent Meltdowns](docs/papers.md#paper-2605.19149)；H2E 更新到 v3。分析与证据见[本期报告](data/weekly-reviews/2026-11-23.md)。
+> 本周审查 · 2026-11-30：新增记忆诊断、记忆应用评估、目标 Agent 优化和改进历史继承四项阅读，更新 H2E 与 Safe Personal RSI 的版本记录。见[本期周报](data/weekly-reviews/2026-11-30.md)与[十一月精选](docs/monthly-picks.md)。
 
 ## 如何使用这份指南
 
-如果你想系统学习基础架构，请按下方目录顺读；如果你想直接追踪最新研究问题，可以从下表切入（完整 96 篇论文检索与实验细节见 [论文库总表](docs/papers.md)）：
+如果你想系统学习基础架构，请按下方目录顺读；如果你想直接追踪最新研究问题，可以从下表切入（完整 100 篇论文检索与实验细节见 [论文库总表](docs/papers.md)）：
 
 | 你关心的问题 | 推荐切入论文 | 在指南中的位置 |
 | --- | --- | --- |
@@ -229,7 +229,7 @@ VLMs是多模态感知的技术基石。这类模型通过结合视觉编码器�
 **GUI 操作后的结果验证与执行器训练：**
 在真实界面操作中，看懂按钮不等于任务真的成功——完整的链路应拆解为**元素定位 → 执行动作 → 持久状态改变 → 满足目标**。[VeriCUA](https://arxiv.org/abs/2610.40578) 在动作执行后联合检查屏幕画面、操作历史与底层文件/数据库状态，解决“按钮点完但文件没保存”的假成功问题（详见 [Harness 专题](docs/harness.md#界面结果取证与模型接管)）。在具身与导航场景中，[H2E](https://arxiv.org/abs/2611.16246) 提出将大模型规划器的工具调用与 VLA 运动统一重标为任务动作、训练轻量执行器并移除教师模型，显著降低了部署开销。
 
-H2E 的 11 月 16–17 日修订新增 NavRAG-CE，并从第一轮失败轨迹收集教师恢复会话再训练；因此更新 v1 的实验范围，不能沿用 v1“未学会偏航恢复”的笼统结论。恢复指标有特定偏航定义，并不表示解决所有偏航；100 题教师比较的蒸馏配方也与主表不同。这些仍是导航仿真结果，详见[论文库记录](docs/papers.md#paper-2611.16246)。
+H2E 的 11 月 16–17 日修订新增 NavRAG-CE，并从第一轮失败轨迹收集教师恢复会话再训练；因此更新 v1 的实验范围，不能沿用 v1“未学会偏航恢复”的笼统结论。恢复指标有特定偏航定义，并不表示解决所有偏航；100 题教师比较的蒸馏配方也与主表不同。这些仍是导航仿真结果，详见[论文库记录](docs/papers.md#paper-2611.16246)。 11 月 22 日的 v4 另在 REVERIE-CE 测了离散动作 VLA。位姿轨迹需转换为可执行动作，并在实际到达的位姿重渲染画面。
 
 ---
 
@@ -327,6 +327,8 @@ H2E 的 11 月 16–17 日修订新增 NavRAG-CE，并从第一轮失败轨迹�
     [arXiv: 2501.09136](https://arxiv.org/abs/2501.09136)
 
 *   **向量数据库:** [Weaviate](https://weaviate.io/) · [Chroma](https://www.trychroma.com/) · [Qdrant](https://qdrant.tech/) · [Pinecone](https://www.pinecone.io/)
+
+先区分「写过」「检索到」与「任务产物用对」。HoMe 用会话版本追踪前两步，RAG in a Trenchcoat 比较同一证据的呈现能否改变规则执行。两者分别提供问答诊断和合成探针，真实工具副作用需要单独验收。[对照阅读](docs/reading-path.md#保存共享和学习分别改变了什么)。
 
 ### 记忆从保存到产生作用
 
@@ -528,6 +530,8 @@ Agentic Coding（智能体化编码）是 AI 智能体商业影响力最显著�
 ## Self-Evolving 智能体：自我进化与自适应机制
 
 “自我进化（Self-Evolving）”涵盖了从经验积累到修改自身源码的多个层次。理解这个方向时，建议按**修改对象、反馈来源、是否持续继承**三个维度来区分：
+
+跨任务继续优化时，可对照「只继承 Harness」和「还继承改动理由、失败与评分环境」。Self-Improvement Memory 在同一起点上做这项比较，优化过程本身仍固定。[RSI 的继承对照](docs/rsi.md#换任务时继承-harness-和改动历史)。
 
 ### 三类适应机制与 RSI 边界
 

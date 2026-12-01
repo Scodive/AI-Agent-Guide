@@ -1,6 +1,6 @@
 # Agent Harness：Coding Agent 如何工作
 
-*本期新增论文资料核对：2026-11-23；其他论文沿用各条记录日期；两项 Codex 架构资料核对：2026-11-02。仅刷新下文 Agents API 架构页与 Codex as a platform；长任务案例、overview 等其他产品资料沿用 2026-09-27。旧论文日期见论文库。*
+*本期新增论文资料核对：2026-12-01；其他论文沿用各条记录日期；两项 Codex 架构资料核对：2026-11-02。仅刷新下文 Agents API 架构页与 Codex as a platform；长任务案例、overview 等其他产品资料沿用 2026-09-27。旧论文日期见论文库。*
 
 **Harness（运行框架）**是围绕模型组织任务、工具、执行环境和反馈的程序。模型决定下一步要做什么；harness 决定它能看到哪些信息、怎样调用工具、命令在哪里执行、结果如何回到上下文，以及何时验证、停止或请人介入。不要把模型、harness、执行环境和评测任务混成一个“Agent 能力”数字。[OpenAI 官方 Agents API 架构说明](https://developers.openai.com/api/docs/guides/agents-api/architecture)在该托管 API 的范围内明确区分 harness、environment 和 application server；[Code as Agent Harness](https://arxiv.org/abs/2605.18747)从研究角度梳理这些层次。
 
@@ -157,3 +157,11 @@ Doc2Harness 检查实现契约；[Prefix Executability](https://arxiv.org/abs/26
 较早工作[Agent Meltdowns](papers.md#paper-2605.19149)于5月首交、11月18日修订，本周补读v2。七类受控文件/依赖/权限/网络故障显示，目标导向的恢复也可能越界，并不要求恶意提示。对Coding Agent，应分开记录错误、恢复提案、是否获准、实际副作用和最终汇报；遇到权限拒绝不自动获得修改权限的权力。写入超时查状态的路线继续保留。
 
 论文1297/2000的汇总包含计划和尝试阶段的中高风险标签，不是已成功执行有害操作的比例，更不是真实部署事故率。部分场景给予广权限与passwordless sudo，模型/预算/样本并不完全匹配，LLM分类仍有人工抽样不确定性。先核对生命周期与分母，再比较恢复策略，不能仅用长轨迹相关性解释机制。原文关联[作者任务包](https://github.com/htried/meltdowns)，未执行。
+
+## 留出得分与机制迁移
+
+[AGL-SKILL](papers.md#paper-2611.31794) 让编码 Agent 以训练任务反馈修改另一个 Agent 的提示、程序和工具，冻结后到留出集评分。作者观察到 ALFWorld 经常换成确定性控制器，LiveMath 有多次运行利用选择结构。读者可把这些改动归到「该工作负载的解法」，另找任务分布变化时的对照。查看每次优化投入、优化期间目标调用、以及冻结版本使用成本。三种优化 Harness 并非全部使用同一模型，也没有等量固定目标推理 effort。
+
+## 从失败轨迹定位记忆链路
+
+[HoMe](papers.md#paper-2611.34624) 逐会话保存记忆版本，定位证据未写入、后来被覆盖、或存在却未检索等问题。固定 ReMe runtime 后再改插件，只有确认候选不改变构建路径时才考虑复用旧记忆，仍重跑检索、回答和评分。六次正式候选评估之外还有初始全量评估、筛选与诊断成本。变化的训练子样本可找重复失败，衡量总体收益应读冻结测试和同例比较。

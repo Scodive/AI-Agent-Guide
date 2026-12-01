@@ -254,3 +254,14 @@ AgentSSL、Skill Adapter、Cortex-FL等只在列表发现标题，尚未形成�
 | [drydock-eval](https://arxiv.org/abs/2611.16485) | 11-12；仍v1 | 已收录，仅复查元数据；保留上周筛选与确认分离的路线，不把未确认写成方法无效。 |
 | [StateGraph](https://arxiv.org/abs/2611.02912) | 11-02；仍v1 | 既有待审，仅复查元数据；无本周新证据解决协议缺口，不纳入。 |
 | [Reglos](https://arxiv.org/abs/2611.06049) | 11-04；仍v1 | 既有待审，仅复查元数据；不借Safe Personal RSI的接受门实验替代本工作的核验，不纳入。 |
+
+## 2026-11-30 周审查
+
+窗口 11-23 至 11-29（UTC），实际核验 2026-12-01。详细证据见 [核验日志](verification-notes.md#2026-11-30-周审查) 与 [周报](weekly-reviews/2026-11-30.md)。
+
+- **新增，本周首交**：[AGL-SKILL](https://arxiv.org/abs/2611.31794)（11-24 v1），补留出得分与迁移分辨。[HoMe](https://arxiv.org/abs/2611.34624)（11-25 v1），补会话级写入/覆盖/检索诊断。
+- **新增，早期补收**：[SIM](https://arxiv.org/abs/2611.18856)（11-13 v1、11-29 v2），补同一起始框架继承历史的对照。[RAG in a Trenchcoat](https://arxiv.org/abs/2611.22179)（11-17 v1），补同一检索证据在产物中是否应用的对照。
+- **更新既有记录**：[H2E](https://arxiv.org/abs/2611.16246)（11-12首交、11-22 v4），增加离散接口附录。[Safe Personal RSI](https://arxiv.org/abs/2611.23651)（11-18首交、11-20 v2），主实验解释保留，版本与署名记录更新。均为上期窗口内漏掉的修订。
+- **本周候选暂缓**：[SkillACE](https://arxiv.org/abs/2611.37670)（11-27 v1，Kangcheng Luo 等），尚未核对错误分类抽样、更新预算和测试隔离。[Compiling Agent Traces into Typed Workflows](https://arxiv.org/abs/2611.36322)（11-26 v1，Jorge Garcia-Carrasco 等），先核对编译/回退成本、可执行验收和复用分母。两项只读原始记录，代码归属及正文未核。
+- **早期待审复查**：[OpenKAGE](https://arxiv.org/abs/2611.24302)（11-18 v1）、[Context as a Resource](https://arxiv.org/abs/2611.26346)（11-19 v1）、[AgentAbstain](https://arxiv.org/abs/2607.10059)（07-11 v1、11-18 v2）、[StateGraph](https://arxiv.org/abs/2611.02912)（11-02 v1）、[Reglos](https://arxiv.org/abs/2611.06049)（11-04 v1、11-21 v2）仍暂缓。仅重查元数据。各自待查群体经验的转移对照、上下文控制支出、弃权与可行动任务的配对分母、时间一致性，以及第二模型审核是否能甄别基准适配。
+- **旧记录抽样**：[CoReMem](https://arxiv.org/abs/2611.17316) 与 [Contain, Conform, Compare](https://arxiv.org/abs/2611.16485) 原始记录仍显示 11-12 首交的 v1，只复查元数据。

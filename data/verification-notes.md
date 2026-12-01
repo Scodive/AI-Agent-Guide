@@ -230,3 +230,15 @@ CoReMem与drydock仍v1，StateGraph与Reglos仍v1，本期仅原始记录元数�
 重开MCP[2025-11-25工具规范](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)错误/安全段：工具执行错误、协议错误与不可信注解分别处理；未完整复审最新规范，未刷新所有官方资料日期。Codex两架构页沿用11-02，其余日期不变。
 
 只读检查独立网站同步脚本：来源是data/papers.csv及docs下reading-path/harness/rsi/monthly-picks四页，README/index不是该五文件流水线直接输入。网站仓库main来源清单本期读取为1af5f68dab65fe06be0eb9e6565ef1669a776c80、2026-11-16、92条；这纠正上周尚未同步的历史状态，但清单不是浏览器生产上线验证。本期只做内存转换/编译，不运行同步、不写网站、不部署；96条仍为本地候选。
+
+## 2026-11-30 周审查
+
+实际核验 2026-12-01。以下含作者报告与本库的阅读判断，未在本库运行实验。
+
+- **[AGL-SKILL v1](https://arxiv.org/html/2611.31794v1)**：Ryan Tsui、Yuge Zhang、Yuqing Yang。11-24 01:46:48 UTC 首交。读 §3–5、表2–5。目标开局 gpt-5.4-mini，优化端使用三个 Harness，Claude Code 的模型与另外两组不同。五个训练/留出分母分别为 120/280、3553/134、50/172、400/1400、35/125；优化器可选择训练子集与目标推理努力。每条件至多三次，观察到优化技能、两阶段、子 Agent、worktree 缺乏一致优势。ALFWorld 转成确定性程序，LiveMath 部分结果与选择结构相关。表中 SkillOpt 数字引自他文；代码正文所列 Agent Lightning 是上游项目，未确认本实验独立仓库。
+- **[HoMe v1](https://arxiv.org/html/2611.34624v1)**：Yifei Xu、Li Yu、Zhaoyang Liu、Ce Wang、Sen Huang、Yanyan Shen、Yun Lin、Linpeng Huang、Hong Mei。11-25 16:11:53 UTC 首交。读 §3–4、附录 A.3–4。固定 ReMe runtime，演化插件，记录会话快照；只有确认构建代码、配置、提示等价后才有概率复用。LongMemEval-S 500 单问案例均分；BEAM 20 个 100K 训练历史、35 个 1M 测试历史，每历史20问。六次正式候选评估前有全量基线。BEAM 两次搜索提供重复证据，论文配对 bootstrap 抽查询，同历史内相关性仍需考虑。报告查询原始 token，未扣除缓存费用。SimpleMem/A-MEM 用测试集调参，跨系统横比分开读。原文直接关联 [ReMe 的 HoMe 配置](https://github.com/agentscope-ai/ReMe/blob/main/benchmark/longmemeval/config_home.yaml)，确认此链接是划分配置，完整搜索环境未复跑。
+- **[SIM v2](https://arxiv.org/pdf/2611.18856v2)**：Xin Yu、Fei Xia、Jiaqi Pan、Youbao Tang、Chengzhi Liu、Adams Yu、Sicong Jiang、Yanfei Chen、Lingzhou Xue、Ting Yu。11-13 19:08:56 UTC 首交，11-29 17:52:07 UTC 修订（核对版本化 PDF 与提交历史，通用摘要缓存有时仍返回 v1）。对读 v1 方法与 v2 的 §3–4.4、表3及局限，主要配对结论相同；未做逐页修订差分。演化集控制提案、筛选和停止，留出反馈隔离。每题五次执行与独立搜索分别计数；独立样本为10个源运行，平均配对差 2.36 点、95% CI 1.05–3.68。无匹配的专属代码确认，所引仓库不能替代。
+- **[RAG in a Trenchcoat v1](https://arxiv.org/html/2611.22179v1)**：Jingyu Liu、Zongze Li、Zach Xu、Zhanhui Zhou、Tahseen Rabbani、Dawn Song、Ce Zhang。11-17 04:16:34 UTC 首交。读 §2–4、6 和评分附录。三套标准记忆问答的已报道比较预算并未统一；五类合成探针固定读者/嵌入/评委，原集每类20例；主表单次，附录部分复跑，延迟探针未纳入稳健性复验。规则探针做文本泄漏审查，合成来源和阅卷仍可能有偏差。作者用同一检索结果改变呈现，表4和主表是不同运行；评分分母排除不适用项，不能只看比例。官方代码由正文 [仓库](https://github.com/Jingyu6/rag-in-a-trenchcoat) 与仓库自述互证。作者标注 NeurIPS 2026 Main，检索未独立定位会议录。
+- **[H2E v4](https://arxiv.org/html/2611.16246v4)**：Jinze Tao、Yuxiao Han、Kangkang Dong、Yancong Wei、Xiaojun Zhu、Bokui Chen、Houde Liu。11-22 07:36:36 UTC v4。对照 v3 正文和 v4 附录 A，新增 Uni-NaVid 串行离散动作、到达位姿重渲染、筛掉转换失败，测 3189 REVERIE-CE 题，SR 21.6%→30.9%，恢复分母为偏航子集，27.1%→30.4%。不能把该附录当成两模型均测两个导航基准。代码仍未独立核验。
+- **[Safe Personal RSI v2](https://arxiv.org/html/2611.23651v2)**：11-20 修订。对照 v1/v2 正文文本，标题保留，首页改团队署名并加附录 K。arXiv 元数据作者顺序为 Jiapeng Pei、Yuhang Yao、Sitan Liu、Hanxin Chen、Hao Li、Guogeng Li、Jiapei Liu、Ruijie Chen、Hongshan Lin、Shangding Gu、Yang Mo、Tianyu Shi。核心实验协议和结果未见改变，旧指标不重写；未确认新的专属代码，保持空值。
+- **官方接口**：重开 [MCP 2025-11-25 工具规范](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#error-handling)，工具执行错误以结果的 isError 表示，协议失败用协议错误。此区分支持 Harness 已有分层，保留旧文。未核对新版协议全量变化或重新检查其他产品接口。
